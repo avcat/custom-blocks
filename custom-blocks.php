@@ -4,7 +4,7 @@
  * Plugin Name:       Custom Blocks
  * Plugin URI:        https://github.com/avcat/custom-blocks
  * Description:       Folder-based ACF Pro blocks: one folder in blocks/ becomes one Gutenberg block. Requires Advanced Custom Fields PRO.
- * Version:           4.0.0
+ * Version:           4.0.1
  * Requires at least: 6.0
  * Requires PHP:      8.0
  * License:           MIT
@@ -16,7 +16,7 @@
 
 defined('ABSPATH') || exit;
 
-define('CB_VERSION', '4.0.0');
+define('CB_VERSION', '4.0.1');
 define('CB_FILE', __FILE__);
 
 define('CB_ROOT', plugin_dir_path(__FILE__));

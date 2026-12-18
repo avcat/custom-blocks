@@ -2,6 +2,18 @@
 
 All notable changes to this plugin. Versions follow [semver](https://semver.org/).
 
+## 4.0.1 (2026-12-18)
+
+### Added
+
+- MIT license (`LICENSE`).
+- The package is available on [Packagist](https://packagist.org/packages/avcat/custom-blocks):
+  `composer require avcat/custom-blocks`.
+
+### Changed
+
+- `composer.json` requires `composer/installers` ^2.0, so the plugin installs to `wp-content/plugins/` without extra setup.
+
 ## 4.0.0 (2026-12-18)
 
 The block framework is rewritten. It now supports blocks in themes, a controller for the block wrapper, and editor

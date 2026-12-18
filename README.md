@@ -1,5 +1,7 @@
 # Custom Blocks
 
+[![Packagist](https://img.shields.io/packagist/v/avcat/custom-blocks)](https://packagist.org/packages/avcat/custom-blocks)
+
 A WordPress plugin for building Gutenberg blocks with ACF Pro, one folder per block. Make a folder
 in `blocks/` and you have a block. There is no `block.json`, no JavaScript build and no registration code.
 
@@ -63,26 +65,27 @@ You do not need Composer for this. The plugin loads its classes without it.
 
 ### With Composer
 
-The package is not on Packagist. Add the GitHub repository as a VCS repository:
+```bash
+composer require avcat/custom-blocks
+```
+
+`composer/installers` comes with the package. To install the plugin in a custom path (for example Bedrock's
+`web/app/plugins/`), set `installer-paths` in your project's `composer.json`:
 
 ```json
 {
-  "repositories": [
-    { "type": "vcs", "url": "https://github.com/avcat/custom-blocks" }
-  ],
-  "require": {
-    "avcat/custom-blocks": "^4.0",
-    "composer/installers": "^2.0"
-  },
   "extra": {
     "installer-paths": {
-      "wp-content/plugins/{$name}/": ["type:wordpress-plugin"]
+      "web/app/plugins/{$name}/": ["type:wordpress-plugin"]
     }
   }
 }
 ```
 
-The package type is `wordpress-plugin`. `composer/installers` puts it in `wp-content/plugins/custom-blocks/`.
+If Packagist is not reachable, add `{ "type": "vcs", "url": "https://github.com/avcat/custom-blocks" }` to
+`repositories` and require the package the same way.
+
+The package type is `wordpress-plugin`. By default `composer/installers` puts it in `wp-content/plugins/custom-blocks/`.
 Activate it like any other plugin. If your project loads Composer's autoloader, the `CustomBlocks\` namespace
 is autoloaded from `src/`.
 
