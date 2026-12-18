@@ -431,3 +431,7 @@ v4 is a breaking release. The short version:
 - [docs/how-it-renders.md](docs/how-it-renders.md): what happens from boot to the printed `<section>`.
 - [docs/gotchas.md](docs/gotchas.md): traps to know before you build blocks.
 - [CHANGELOG.md](CHANGELOG.md)
+
+## License
+
+[MIT](LICENSE) © 2023-2026 Arkadii Vodolazskyi

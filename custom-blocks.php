@@ -7,6 +7,8 @@
  * Version:           4.0.0
  * Requires at least: 6.0
  * Requires PHP:      8.0
+ * License:           MIT
+ * License URI:       https://opensource.org/licenses/MIT
  * Author:            Arkadii Vodolazskyi
  * Author URI:        https://github.com/avcat
  * Text Domain:       custom-blocks

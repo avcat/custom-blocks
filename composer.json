@@ -2,6 +2,7 @@
   "name": "avcat/custom-blocks",
   "description": "WordPress plugin: folder-based ACF Pro blocks. One folder in blocks/ becomes one Gutenberg block.",
   "type": "wordpress-plugin",
+  "license": "MIT",
   "keywords": ["wordpress", "wordpress-plugin", "acf", "acf-blocks", "gutenberg"],
   "homepage": "https://github.com/avcat/custom-blocks",
   "authors": [
