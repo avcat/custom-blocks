@@ -1,113 +1,41 @@
-:root {
-  /* Colors */
-  --tsp: #0000;
-  --accent-primary: #d33;
+/*
+ * Base styles for every block, printed before the blocks' own CSS.
+ * Selectors use :where() so they have zero specificity and themes override them easily.
+ */
 
-  --tx-light-primary: #fff;
-  --tx-light-secondary: #ccc;
-  --tx-dark-primary-1: #2b2b2b;
-  --tx-dark-primary-2: #333;
-
-  --bg-light-primary-1: #fff;
-  --bg-light-primary-2: #f6f6f6;
-  --bg-dark-primary-1: #353434;
-  --bg-dark-primary-2: #2b2b2b;
-
-  --br-light-1: rgba(0 0 0 / 0.2);
-
-  /* Fonts */
-  --ff-primary: 'Lato', sans-serif;
-  --ff-secondary: 'Bitter', sans-serif;
-
-  /* Sizes */
-  --fs-primary: 16px;
-  --fs-primary-larger-1: 18px;
-  --fs-primary-larger-22: 22px;
-  --fs-primary-larger-2: 24px;
-  --fs-primary-larger-3: 30px;
-  --fs-primary-smaller-1: 14px;
-
-  --fs-heading-1: 48px;
-  --fs-heading-2: 42px;
-  --fs-heading-3: 36px;
-  --fs-heading-4: 30px;
+:where(.cb-block) {
+  box-sizing: border-box;
 }
 
-.cb-block {
-  font-weight: 400;
+:where(.cb-block.alignment-left) {
+  text-align: left;
+}
 
-  &.alignment-left {
-    text-align: left;
-  }
+:where(.cb-block.alignment-center) {
+  text-align: center;
+}
 
-  &.alignment-center {
-    text-align: center;
-  }
+:where(.cb-block.alignment-right) {
+  text-align: right;
+}
 
-  &.alignment-right {
-    text-align: right;
-  }
+:where(.cb-block) :where(h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+  font-family: inherit;
+  color: inherit;
+}
 
-  & > :where(section:nth-of-type(even)) {
-    background-color: var(--bg-light-primary-2);
-  }
+:where(.cb-block) :where(ul, ol) {
+  margin: 0;
+  padding: 0;
+}
 
-  & :where(h1, h2, h3, h4, h5, h6) {
-    font-family: inherit;
-    font-size: inherit;
-    color: inherit;
-    margin: 0;
-  }
+:where(.cb-block) :where(li) {
+  margin: 0;
+  list-style: none;
+}
 
-  :where(ul) {
-    margin: 0;
-    padding: 0;
-  }
-
-  :where(li) {
-    list-style: none;
-    margin: 0;
-  }
-
-  :where(a) {
-    display: inline-flex;
-    color: inherit;
-  }
-
-  :where(button) {
-    background-color: #0000;
-    border: none;
-  }
-
-  /* Slick */
-
-  .slick-slide {
-    float: none;
-  }
-
-  .slick-dots li button:before {
-    content: '';
-    border: 2px solid var(--accent-primary);
-    border-radius: 50%;
-    display: inline-block;
-    height: 14px;
-    width: 14px;
-    opacity: 1;
-    transition: background-color .3s ease-out
-  }
-
-  .slick-dots li.slick-active button:before {
-    content: '';
-    height: 14px;
-    width: 14px;
-    background: var(--accent-primary);
-    border: 2px solid var(--accent-primary);
-    box-shadow: none;
-    opacity: 1
-  }
-
-  .slick-dotted.slick-slider {
-    margin-bottom: 0;
-    padding-bottom: 30px;
-  }
+:where(.cb-block) :where(button) {
+  background-color: transparent;
+  border: none;
 }

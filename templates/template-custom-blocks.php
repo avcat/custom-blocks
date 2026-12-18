@@ -1,16 +1,23 @@
 <?php
     /*
-    * Template Name: Custom Blocks
-    */
+     * Template Name: Custom Blocks
+     *
+     * Optional page template: the header, the post content and the footer.
+     * Override it with `custom-blocks/template-custom-blocks.php` in the (child) theme.
+     */
 
-    $post = get_post();
-    $content = apply_filters('the_content', get_the_content());
+    defined('ABSPATH') || exit;
+
+    get_header();
 ?>
 
-<?php get_header(); ?>
-
 <main class="cb-main">
-    <?= $content ?>
+    <?php
+        while (have_posts()) {
+            the_post();
+            the_content();
+        }
+    ?>
 </main>
 
 <?php get_footer(); ?>

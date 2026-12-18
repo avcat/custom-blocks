@@ -1,23 +1,34 @@
 <?php
-    $class_names = $block['cb_block_classname'];
-    if (!empty($block['className'])) {
-        $class_names .= ' ' . $block['className'];
-    }
-    
-    $fields = get_field('fields');
+    /**
+     * The wrapper of every block rendered with cb_render_block_wrapper().
+     * Override it with `custom-blocks/block-wrapper.php` in the (child) theme.
+     *
+     * @var array $block The ACF block array, with `cb_block_classname` and `index`.
+     */
 
-    if (isset($fields['alignment'])) {
-        $class_names .= ' alignment-' . $fields['alignment'];
-    }
+    defined('ABSPATH') || exit;
 
-    $wrapper_element = 'section';
+    $controller = new \CustomBlocks\BlockController(
+        $block,
+        get_field('block'),
+        get_field('block-settings')
+    );
+
+    $attributes = $controller->get_attributes();
+    $style = $controller->get_style();
 ?>
 
-<<?= $wrapper_element ?> 
-    class="<?= $class_names; ?>"
-    data-block="<?= $block['description']; ?>"
+<section
+    id="cb-<?= esc_attr($controller->get_block('index')) ?>"
+    class="<?= esc_attr($controller->get_class_names()) ?>"
+    <?php if ($style !== '') { ?>style="<?= esc_attr($style) ?>"<?php } ?>
+    <?= $attributes ?>
 >
-
-    <?php block_render_template_front($block, $fields); ?>
-
-</<?= $wrapper_element ?>>
+    <?php
+        block_render_template_front(
+            $controller->get_block(),
+            $controller->get_fields(),
+            $controller
+        );
+    ?>
+</section>
