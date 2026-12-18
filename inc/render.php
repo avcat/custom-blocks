@@ -108,7 +108,7 @@ function block_render_template_default($block, $is_preview = false) {
     $block_template_path = ($block['path'] ?? '') . '/template.php';
 
     if (file_exists($block_template_path)) {
-        $fields = get_field('block');
+        $fields = cb_get_block_fields($block);
         include $block_template_path;
         return;
     }

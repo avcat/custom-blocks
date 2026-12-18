@@ -33,6 +33,14 @@ function cb_is_acf_block_name($block_name) {
 }
 
 /**
+ * The block's content fields: the ACF group `block`, filterable with `cb_block_fields`.
+ * Call it while the block renders (ACF has set up the block's data then).
+ */
+function cb_get_block_fields($block = []) {
+    return apply_filters('cb_block_fields', get_field('block'), $block);
+}
+
+/**
  * Public URL of a file inside a block folder, or false when the file does not exist.
  * Works for blocks from any source (plugin, parent theme, child theme, custom).
  */

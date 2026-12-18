@@ -10,7 +10,7 @@
 
     $controller = new \CustomBlocks\BlockController(
         $block,
-        get_field('block'),
+        cb_get_block_fields($block),
         get_field('block-settings')
     );
 
