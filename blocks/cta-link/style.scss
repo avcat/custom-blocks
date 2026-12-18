@@ -1,0 +1,70 @@
+// Compiled to style.css with `npm run prod`. The runtime reads style.css, so commit it too.
+// Everything is scoped under .cb-cta-link: all block CSS is printed on every page that has blocks.
+
+.cb-cta-link {
+  --cta-bg: var(--cb-cta-bg, #1f2937);
+  --cta-fg: var(--cb-cta-fg, #ffffff);
+
+  padding-block: 86px;
+  text-align: center;
+  color: var(--cta-fg);
+  background-color: var(--cta-bg);
+
+  // `block-settings` -> `class:theme` = light
+  &.theme-light {
+    --cta-bg: var(--cb-cta-bg-light, #f3f4f6);
+    --cta-fg: var(--cb-cta-fg-light, #111827);
+  }
+
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 36px;
+    max-width: var(--inner-max-width, 1200px);
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+
+  // `block` -> `alignment`
+  &.alignment-left .inner {
+    justify-content: flex-start;
+  }
+
+  &.alignment-right .inner {
+    justify-content: flex-end;
+  }
+
+  .title {
+    font-size: 30px;
+  }
+
+  .link {
+    display: inline-flex;
+    padding: 9px 36px;
+    border: 1px solid currentColor;
+    color: inherit;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--cta-bg);
+      background-color: var(--cta-fg);
+    }
+  }
+
+  @media (max-width: 1024px) {
+    .inner {
+      flex-direction: column;
+    }
+  }
+
+  @media (max-width: 768px) {
+    padding-block: 40px;
+
+    .title {
+      font-size: 22px;
+    }
+  }
+}

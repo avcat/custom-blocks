@@ -1,12 +1,14 @@
 {
-  "name": "compile-scss",
-  "version": "1.0.0",
+  "name": "custom-blocks",
+  "version": "4.0.0",
+  "private": true,
+  "description": "Builds the SCSS of the Custom Blocks WordPress plugin: blocks/*/style.scss -> style.css.",
   "scripts": {
-    "dev": "sass blocks --no-source-map",
-    "watch": "sass blocks --no-source-map --error-css --watch",
-    "prod": "sass blocks --no-source-map --style=compressed"
+    "dev": "sass blocks:blocks --no-source-map",
+    "watch": "sass blocks:blocks --no-source-map --error-css --watch",
+    "prod": "sass blocks:blocks --no-source-map --style=compressed"
   },
   "devDependencies": {
-    "sass": "^1.22.12"
+    "sass": "^1.80.0"
   }
 }

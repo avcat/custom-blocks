@@ -1,86 +1,166 @@
 {
-  "key": "group_65298c7cbe56f",
-  "title": "CTA with Link",
-  "fields": [
-      {
-          "key": "field_65298c7cc239f",
-          "label": "CTA with Link",
-          "name": "fields",
-          "aria-label": "",
-          "type": "group",
-          "instructions": "",
-          "required": 0,
-          "conditional_logic": 0,
-          "wrapper": {
-              "width": "",
-              "class": "",
-              "id": ""
-          },
-          "layout": "block",
-          "sub_fields": [
-              {
-                  "key": "field_65298c7cc49b3",
-                  "label": "Title",
-                  "name": "title",
-                  "aria-label": "",
-                  "type": "text",
-                  "instructions": "",
-                  "required": 0,
-                  "conditional_logic": 0,
-                  "wrapper": {
-                      "width": "",
-                      "class": "",
-                      "id": ""
-                  },
-                  "default_value": "",
-                  "maxlength": "",
-                  "placeholder": "",
-                  "prepend": "",
-                  "append": ""
-              },
-              {
-                  "key": "field_65298c7cc4a31",
-                  "label": "Link",
-                  "name": "link",
-                  "aria-label": "",
-                  "type": "link",
-                  "instructions": "",
-                  "required": 0,
-                  "conditional_logic": [
-                      [
-                          {
-                              "field": "field_65298c7cc49f5",
-                              "operator": "==",
-                              "value": "with_socials"
-                          }
-                      ]
-                  ],
-                  "wrapper": {
-                      "width": "",
-                      "class": "",
-                      "id": ""
-                  },
-                  "return_format": "array"
-              }
-          ]
-      }
-  ],
-  "location": [
-      [
-          {
-              "param": "block",
-              "operator": "==",
-              "value": "acf\/cta-link"
-          }
-      ]
-  ],
-  "menu_order": 0,
-  "position": "normal",
-  "style": "default",
-  "label_placement": "top",
-  "instruction_placement": "label",
-  "hide_on_screen": "",
-  "active": true,
-  "description": "",
-  "show_in_rest": 0
+    "key": "group_65298c7cbe56f",
+    "title": "Block: CTA with Link",
+    "fields": [
+        {
+            "key": "field_65298c7cc239f",
+            "label": "CTA with Link",
+            "name": "block",
+            "aria-label": "",
+            "type": "group",
+            "instructions": "Content. The template reads this group as $fields.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_65298c7cc49b3",
+                    "label": "Title",
+                    "name": "title",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_65298c7cc4a31",
+                    "label": "Link",
+                    "name": "link",
+                    "aria-label": "",
+                    "type": "link",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "array"
+                },
+                {
+                    "key": "field_65298c7cc4b12",
+                    "label": "Alignment",
+                    "name": "alignment",
+                    "aria-label": "",
+                    "type": "button_group",
+                    "instructions": "Adds the class alignment-<value> to the block.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {
+                        "left": "Left",
+                        "center": "Center",
+                        "right": "Right"
+                    },
+                    "default_value": "center",
+                    "return_format": "value",
+                    "allow_null": 0,
+                    "layout": "horizontal"
+                }
+            ]
+        },
+        {
+            "key": "field_65298c7cc5c01",
+            "label": "Settings",
+            "name": "block-settings",
+            "aria-label": "",
+            "type": "group",
+            "instructions": "Presentation. Keys class:<name> add classes, keys style:<property> add inline styles.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_65298c7cc5c1e",
+                    "label": "Theme",
+                    "name": "class:theme",
+                    "aria-label": "",
+                    "type": "select",
+                    "instructions": "Adds the class theme-<value> to the block.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {
+                        "dark": "Dark",
+                        "light": "Light"
+                    },
+                    "default_value": "dark",
+                    "return_format": "value",
+                    "multiple": 0,
+                    "allow_null": 0,
+                    "ui": 0,
+                    "ajax": 0,
+                    "placeholder": ""
+                },
+                {
+                    "key": "field_65298c7cc5c2f",
+                    "label": "Content max width",
+                    "name": "style:--inner-max-width",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "Sets the --inner-max-width CSS variable. Any CSS length; a bare number gets px. Empty: 1200px.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "e.g. 960 or 80%",
+                    "prepend": "",
+                    "append": ""
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf\/cta-link"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0
 }
